@@ -1,0 +1,97 @@
+﻿<Page x:Class="ChudoObuv.Pages.OrdersManagementPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ChudoObuv.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Чудо Обувь — Управление заказами" Loaded="Page_Loaded">
+
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.1*"/>
+            <ColumnDefinition Width="1.4*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" Margin="0,0,15,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Список заказов" FontSize="20" FontWeight="Bold" Margin="0,0,0,10"/>
+
+            <DataGrid x:Name="OrdersDataGrid"
+                      Grid.Row="1"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      SelectionChanged="OrdersDataGrid_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="№" Binding="{Binding OrderId}" Width="50"/>
+                    <DataGridTextColumn Header="Дата заказа" Binding="{Binding OrderDate, StringFormat=dd.MM.yyyy}" Width="110"/>
+                    <DataGridTextColumn Header="ФИО клиента" Binding="{Binding User.FullName}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+                <Button Content="Добавить новый заказ" Style="{StaticResource AccentButtonStyle}" Margin="0,0,10,0" Click="NewOrder_Click"/>
+                <Button Content="Удалить заказ" Click="DeleteOrder_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Column="1" Background="{StaticResource SecondaryBackgroundBrush}" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1" Padding="15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock x:Name="OrderDetailsHeader" Grid.Row="0" Text="Выберите заказ из списка слева" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                <StackPanel x:Name="AdminEditPanel" Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10" Visibility="Collapsed">
+                    <TextBlock Text="Дата заказа:" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <DatePicker x:Name="OrderDatePicker" Width="150" Margin="0,0,8,0"/>
+                    <Button Content="Сохранить дату" Click="SaveDate_Click" Margin="0,0,8,0"/>
+                    <Button Content="Добавить товар в заказ" Click="AddProductToOrder_Click"/>
+                </StackPanel>
+
+                <DataGrid x:Name="OrderItemsDataGrid"
+                          Grid.Row="2"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          IsReadOnly="True"
+                          Background="#FFFFFF">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Модель (Производство — Наименование)" Width="*">
+                            <DataGridTextColumn.Binding>
+                                <MultiBinding StringFormat="{}{0} — {1}">
+                                    <Binding Path="ProductItem.Product.Manufacturer.ManufacturerName"/>
+                                    <Binding Path="ProductItem.Product.ProductName"/>
+                                </MultiBinding>
+                            </DataGridTextColumn.Binding>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Размер" Binding="{Binding ProductItem.Size.SizeValue}" Width="75"/>
+                        <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="70"/>
+                        <DataGridTextColumn Header="Цена за ед." Binding="{Binding UnitPrice, StringFormat=N2}" Width="105"/>
+                        <DataGridTemplateColumn x:Name="AdminDeleteItemColumn" Header="Удалить" Width="85" Visibility="Collapsed">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="Удалить" Padding="4,2" Click="DeleteOrderItem_Click"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <TextBlock x:Name="OrderTotalText" Grid.Row="3" Text="Итоговая сумма по заказу: 0.00 руб." FontSize="17" FontWeight="Bold" Margin="0,12,0,0" HorizontalAlignment="Right"/>
+            </Grid>
+        </Border>
+    </Grid>
+
+</Page>

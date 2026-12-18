@@ -1,0 +1,62 @@
+﻿<Window x:Class="ChudoObuv.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ChudoObuv"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="75"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource SecondaryBackgroundBrush}" Padding="15,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="Images/logo.png" Height="55" Stretch="Uniform" Margin="0,0,12,0"/>
+                    <TextBlock Text="Чудо Обувь" FontSize="22" FontWeight="Bold" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="UserFullNameTextBlock"
+                               Text="Гость"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"
+                               Margin="0,0,15,0"/>
+                    <Button x:Name="CartButton"
+                            Content="Текущий заказ (0)"
+                            Visibility="Collapsed"
+                            Margin="0,0,10,0"
+                            Click="CartButton_Click"/>
+                    <Button x:Name="OrdersButton"
+                            Content="Управление заказами"
+                            Visibility="Collapsed"
+                            Margin="0,0,10,0"
+                            Click="OrdersButton_Click"/>
+                    <Button x:Name="AuthButton"
+                            Content="Войти"
+                            Style="{StaticResource AccentButtonStyle}"
+                            Margin="0,0,10,0"
+                            Click="AuthButton_Click"/>
+                    <Button x:Name="BackButton"
+                            Content="Назад"
+                            Visibility="Collapsed"
+                            Click="BackButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Frame x:Name="MainFrame"
+               Grid.Row="1"
+               NavigationUIVisibility="Hidden"
+               Navigated="MainFrame_Navigated"/>
+    </Grid>
+</Window>
